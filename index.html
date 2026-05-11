@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bhaktilal Nanalal Jewellers – Purity, Tradition & Elegance</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --gold: #C9952A;
+    --gold-light: #E8B84B;
+    --gold-pale: #F5DFA0;
+    --ink: #0D0B08;
+    --ink-soft: #1A1710;
+    --cream: #FAF6EE;
+    --cream-soft: #F0EAD8;
+    --muted: #8A8070;
+    --border: rgba(201,149,42,0.25);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 5vw;
+    background: rgba(13,11,8,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; letter-spacing: 0.08em;
+    color: var(--gold-light);
+    text-decoration: none;
+    line-height: 1.2;
+  }
+  .nav-logo span { display: block; font-size: 0.65rem; font-family: 'Jost', sans-serif; letter-spacing: 0.25em; color: var(--muted); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--cream-soft); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.7; transition: opacity 0.2s, color 0.2s; }
+  .nav-links a:hover { opacity: 1; color: var(--gold-light); }
+  .nav-cta {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold-light); padding: 0.55rem 1.4rem;
+    font-family: 'Jost', sans-serif; font-size: 0.78rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.25s, color 0.25s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 7rem 5vw 4rem;
+    text-align: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 20%, rgba(201,149,42,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,149,42,0.04) 0%, transparent 60%),
+      linear-gradient(175deg, #0D0B08 0%, #100E0A 50%, #0A0906 100%);
+  }
+  .hero-ornament {
+    position: absolute; top: 48%; left: 50%; transform: translate(-50%, -50%);
+    width: min(700px, 90vw); height: min(700px, 90vw);
+    border-radius: 50%;
+    border: 0.5px solid rgba(201,149,42,0.08);
+    pointer-events: none;
+  }
+  .hero-ornament::before {
+    content: ''; position: absolute; inset: 40px;
+    border-radius: 50%;
+    border: 0.5px solid rgba(201,149,42,0.06);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 780px; }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Jost', sans-serif; font-size: 0.7rem;
+    letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.8rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 400; line-height: 1.1;
+    color: var(--cream); margin-bottom: 1.6rem;
+    letter-spacing: -0.01em;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    color: var(--muted); font-weight: 300; font-style: italic;
+    line-height: 1.7; margin-bottom: 3rem; max-width: 520px; margin-inline: auto;
+  }
+  .hero-actions { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+  .btn-gold {
+    background: var(--gold); color: var(--ink);
+    padding: 0.9rem 2.4rem; border: none;
+    font-family: 'Jost', sans-serif; font-size: 0.8rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.25s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-outline {
+    background: transparent; color: var(--cream-soft);
+    padding: 0.9rem 2.4rem; border: 1px solid rgba(255,255,255,0.2);
+    font-family: 'Jost', sans-serif; font-size: 0.8rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; transition: border-color 0.25s, color 0.25s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--muted); z-index: 2;
+  }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    overflow: hidden; padding: 0.9rem 0;
+    background: rgba(201,149,42,0.04);
+  }
+  .marquee-track {
+    display: flex; gap: 3rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); opacity: 0.6; flex-shrink: 0;
+  }
+  .marquee-dot { color: var(--gold); opacity: 0.4; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 6rem 5vw; }
+  .section-label {
+    font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem; display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400; color: var(--cream);
+    line-height: 1.15; margin-bottom: 1.2rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .section-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; color: var(--muted);
+    font-weight: 300; line-height: 1.8;
+    max-width: 540px;
+  }
+  .divider { width: 60px; height: 1px; background: var(--gold); margin: 1.6rem 0; opacity: 0.5; }
+
+  /* ── ABOUT ── */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .about-visual {
+    position: relative; aspect-ratio: 3/4;
+    background: var(--ink-soft);
+    border: 0.5px solid var(--border);
+    overflow: hidden;
+  }
+  .about-visual-inner {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 80% at 40% 30%, rgba(201,149,42,0.12) 0%, transparent 70%),
+      linear-gradient(135deg, var(--ink-soft) 0%, #151210 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 1rem;
+  }
+  .about-visual-icon {
+    width: 90px; height: 90px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-visual-icon svg { width: 40px; height: 40px; fill: none; stroke: var(--gold); stroke-width: 1; }
+  .about-visual-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem; letter-spacing: 0.15em;
+    color: var(--gold); opacity: 0.7;
+    text-align: center;
+  }
+  .about-corner {
+    position: absolute; bottom: 1.5rem; left: 1.5rem;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .stat-box {
+    border: 0.5px solid var(--border);
+    padding: 1.2rem 1.4rem;
+    background: rgba(201,149,42,0.03);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--gold-light);
+    font-weight: 400; line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+  /* ── VALUES ── */
+  .values-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; border: 0.5px solid var(--border);
+    margin-top: 4rem;
+  }
+  .value-item {
+    padding: 2.5rem 2rem;
+    border-right: 0.5px solid var(--border);
+    transition: background 0.3s;
+  }
+  .value-item:last-child { border-right: none; }
+  .value-item:hover { background: rgba(201,149,42,0.05); }
+  .value-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem; color: var(--gold); opacity: 0.5;
+    letter-spacing: 0.15em; margin-bottom: 1rem;
+  }
+  .value-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--cream);
+    margin-bottom: 0.8rem;
+  }
+  .value-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── COLLECTIONS ── */
+  .collections { background: var(--ink-soft); }
+  .collections-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; }
+  .collections-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; background: var(--border);
+  }
+  .col-card {
+    background: var(--ink-soft);
+    padding: 3rem 2.5rem 2.5rem;
+    transition: background 0.3s;
+    cursor: pointer; position: relative; overflow: hidden;
+  }
+  .col-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .col-card:hover::before { transform: scaleX(1); }
+  .col-card:hover { background: rgba(201,149,42,0.06); }
+  .col-icon {
+    width: 56px; height: 56px;
+    border: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.8rem;
+    transition: border-color 0.3s;
+  }
+  .col-card:hover .col-icon { border-color: var(--gold); }
+  .col-icon svg { width: 26px; height: 26px; fill: none; stroke: var(--gold); stroke-width: 1.2; }
+  .col-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--cream);
+    margin-bottom: 0.8rem;
+  }
+  .col-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+  .col-items { list-style: none; }
+  .col-items li {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem; color: var(--muted);
+    padding: 0.35rem 0;
+    border-bottom: 0.5px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .col-items li::before { content: '—'; color: var(--gold); opacity: 0.4; font-size: 0.8rem; }
+
+  /* ── SERVICES ── */
+  .services-list {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 0; border: 0.5px solid var(--border);
+    margin-top: 4rem;
+  }
+  .svc-item {
+    padding: 2.5rem;
+    border-right: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    transition: background 0.25s;
+  }
+  .svc-item:hover { background: rgba(201,149,42,0.04); }
+  .svc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--gold); opacity: 0.15;
+    flex-shrink: 0; line-height: 1; margin-top: -0.2rem;
+  }
+  .svc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .svc-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--ink-soft); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+  .testi-card {
+    border: 0.5px solid var(--border);
+    padding: 2.2rem;
+    background: rgba(255,255,255,0.015);
+    position: relative;
+  }
+  .testi-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; color: var(--gold); opacity: 0.2;
+    line-height: 1; margin-bottom: 0.5rem;
+  }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic;
+    color: var(--cream-soft); line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+  .testi-author { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+
+  /* ── CONTACT ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; margin-top: 4rem; }
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+  .contact-line {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding-bottom: 1.5rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.06);
+  }
+  .contact-line-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-line-icon svg { width: 16px; height: 16px; fill: none; stroke: var(--gold); stroke-width: 1.5; }
+  .contact-line-label { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+  .contact-line-val { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--cream); }
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .form-input, .form-textarea {
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    color: var(--cream);
+    padding: 0.85rem 1rem;
+    font-family: 'Jost', sans-serif; font-size: 0.88rem;
+    outline: none; transition: border-color 0.25s;
+    width: 100%;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--muted); opacity: 0.5; }
+  .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 2.5rem 5vw;
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--ink);
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem; color: var(--gold-light); letter-spacing: 0.08em;
+  }
+  .footer-copy { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; }
+  .footer-bis {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .bis-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); opacity: 0.6; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .values-grid { grid-template-columns: repeat(2, 1fr); }
+    .value-item:nth-child(2) { border-right: none; }
+    .value-item:nth-child(1), .value-item:nth-child(2) { border-bottom: 0.5px solid var(--border); }
+    .collections-grid { grid-template-columns: 1fr; }
+    .services-list { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .collections-head { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    Bhaktilal Nanalal Jewellers
+    <span>Est. Generations · Bhavnagar</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book Consultation</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Shivaji Circle, Bhavnagar · Gujarat</span>
+    <h1 class="hero-title">
+      Where <em>Purity</em><br>Meets Timeless<br>Elegance
+    </h1>
+    <p class="hero-sub">Crafting jewellery that carries generations of trust, artistry, and emotion — each piece a reflection of your most precious moments.</p>
+    <div class="hero-actions">
+      <a href="#collections" class="btn-gold">Explore Collections</a>
+      <a href="#contact" class="btn-outline">Book Appointment</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">BIS Hallmarked Gold</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">Bridal Collections</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">Diamond Jewellery</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">Custom Designing</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">Gold Exchange & Buyback</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">Silver Ornaments</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">BIS Hallmarked Gold</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">Bridal Collections</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">Diamond Jewellery</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">Custom Designing</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">Gold Exchange & Buyback</span>
+    <span class="marquee-dot">✦</span>
+    <span class="marquee-item">Silver Ornaments</span>
+    <span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <div class="about-visual fade-up">
+      <div class="about-visual-inner">
+        <div class="about-visual-icon">
+          <svg viewBox="0 0 40 40"><circle cx="20" cy="12" r="7"/><path d="M8 34c0-6.627 5.373-12 12-12s12 5.373 12 12"/><path d="M20 5v4M20 19v4M13 12h-4M35 12h-4"/></svg>
+        </div>
+        <div class="about-visual-text">Crafted with<br/>Devotion</div>
+        <div style="width: 32px; height: 0.5px; background: var(--gold); opacity: 0.4; margin-top: 0.5rem;"></div>
+      </div>
+      <div class="about-corner">Bhavnagar, Gujarat — 364002</div>
+    </div>
+    <div class="fade-up" style="animation-delay: 0.15s;">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">A Legacy Built on<br><em>Trust & Craft</em></h2>
+      <div class="divider"></div>
+      <p class="section-body">
+        For generations, Bhaktilal Nanalal Jewellers has been a name whispered with reverence in Bhavnagar's finest homes. Every piece that leaves our hands carries the weight of tradition and the lightness of artistry — a balance refined over decades.
+      </p>
+      <p class="section-body" style="margin-top: 1rem;">
+        At our Shivaji Circle atelier, master craftsmen blend ancestral techniques with contemporary vision, creating jewellery that speaks of who you are.
+      </p>
+      <div class="about-stats">
+        <div class="stat-box">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Generations of Trust</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">BIS</div>
+          <div class="stat-label">Hallmarked Gold</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Authentic Craftsmanship</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">5★</div>
+          <div class="stat-label">Customer Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VALUES -->
+  <div class="values-grid" style="margin-top: 6rem;">
+    <div class="value-item fade-up">
+      <div class="value-num">01</div>
+      <div class="value-title">Purity</div>
+      <p class="value-desc">Every gold ornament is BIS Hallmarked, certifying its authenticity and your peace of mind.</p>
+    </div>
+    <div class="value-item fade-up">
+      <div class="value-num">02</div>
+      <div class="value-title">Trust</div>
+      <p class="value-desc">Lifelong relationships built through honest pricing, transparency, and unwavering integrity.</p>
+    </div>
+    <div class="value-item fade-up">
+      <div class="value-num">03</div>
+      <div class="value-title">Artistry</div>
+      <p class="value-desc">Ancestral techniques meeting modern design — each piece a dialogue between tradition and innovation.</p>
+    </div>
+    <div class="value-item fade-up" style="border-right: none;">
+      <div class="value-num">04</div>
+      <div class="value-title">Devotion</div>
+      <p class="value-desc">We pour heart into every piece we make. Your emotion is the blueprint for our craft.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section id="collections" class="collections">
+  <div class="collections-head">
+    <div>
+      <span class="section-label">What We Craft</span>
+      <h2 class="section-title">Our <em>Collections</em></h2>
+    </div>
+    <a href="#contact" class="btn-outline">View All Pieces</a>
+  </div>
+  <div class="collections-grid">
+    <!-- Gold -->
+    <div class="col-card fade-up">
+      <div class="col-icon">
+        <svg viewBox="0 0 26 26"><circle cx="13" cy="10" r="5"/><path d="M5 23c0-4.418 3.582-8 8-8s8 3.582 8 8"/><path d="M13 5V3M13 17v2M8 10H6M20 10h-2"/></svg>
+      </div>
+      <div class="col-name">Gold Jewellery</div>
+      <p class="col-desc">Timeless gold pieces from bridal grandeur to everyday elegance. Each gram, guaranteed pure.</p>
+      <ul class="col-items">
+        <li>Traditional & Bridal Sets</li>
+        <li>Designer Bangles & Bracelets</li>
+        <li>Mangalsutras, Chains & Rings</li>
+      </ul>
+    </div>
+    <!-- Silver -->
+    <div class="col-card fade-up" style="transition-delay: 0.1s;">
+      <div class="col-icon">
+        <svg viewBox="0 0 26 26"><polygon points="13,3 16,10 24,10 18,15 20,23 13,18 6,23 8,15 2,10 10,10"/></svg>
+      </div>
+      <div class="col-name">Silver Jewellery</div>
+      <p class="col-desc">Delicate silver works for daily adornment, sacred purposes, and timeless gifting.</p>
+      <ul class="col-items">
+        <li>Payals, Toe Rings & Accessories</li>
+        <li>Silver Coins & Pooja Idols</li>
+        <li>Custom Silver Ornaments</li>
+      </ul>
+    </div>
+    <!-- Diamond -->
+    <div class="col-card fade-up" style="transition-delay: 0.2s;">
+      <div class="col-icon">
+        <svg viewBox="0 0 26 26"><polygon points="13,2 22,10 13,24 4,10"/><line x1="4" y1="10" x2="22" y2="10"/><line x1="9" y1="2" x2="4" y2="10"/><line x1="17" y1="2" x2="22" y2="10"/></svg>
+      </div>
+      <div class="col-name">Diamond Jewellery</div>
+      <p class="col-desc">Certified diamonds set in masterful designs — for your most luminous moments in life.</p>
+      <ul class="col-items">
+        <li>Wedding & Engagement Rings</li>
+        <li>Diamond Earrings & Pendants</li>
+        <li>Custom Diamond Jewellery</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <span class="section-label">What We Offer</span>
+  <h2 class="section-title">Our <em>Services</em></h2>
+  <div class="services-list">
+    <div class="svc-item fade-up">
+      <div class="svc-num">01</div>
+      <div>
+        <div class="svc-title">Jewellery Cleaning & Polishing</div>
+        <p class="svc-desc">Restore the original lustre of your cherished pieces with our professional cleaning and polishing service.</p>
+      </div>
+    </div>
+    <div class="svc-item fade-up">
+      <div class="svc-num">02</div>
+      <div>
+        <div class="svc-title">Gold Exchange & Buyback</div>
+        <p class="svc-desc">Trade your old gold at current market rates with complete transparency and fair valuation.</p>
+      </div>
+    </div>
+    <div class="svc-item fade-up">
+      <div class="svc-num">03</div>
+      <div>
+        <div class="svc-title">Custom Jewellery Designing</div>
+        <p class="svc-desc">Bring your vision to life. Our craftsmen translate your ideas into one-of-a-kind heirloom pieces.</p>
+      </div>
+    </div>
+    <div class="svc-item fade-up">
+      <div class="svc-num">04</div>
+      <div>
+        <div class="svc-title">Hallmark & Certification</div>
+        <p class="svc-desc">BIS hallmarking assistance for all gold ornaments, ensuring certified purity for every purchase.</p>
+      </div>
+    </div>
+    <div class="svc-item fade-up" style="border-bottom: none;">
+      <div class="svc-num">05</div>
+      <div>
+        <div class="svc-title">Bridal Consultation</div>
+        <p class="svc-desc">A dedicated consultation experience for brides — curate your complete bridal jewellery trousseau.</p>
+      </div>
+    </div>
+    <div class="svc-item fade-up" style="border-bottom: none; border-right: none;">
+      <div class="svc-num">06</div>
+      <div>
+        <div class="svc-title">Investment Jewellery Advisory</div>
+        <p class="svc-desc">Guidance on acquiring gold as a long-term investment, with trusted current-rate pricing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testimonials">
+  <span class="section-label">What Clients Say</span>
+  <h2 class="section-title">Voices of <em>Trust</em></h2>
+  <div class="testi-grid">
+    <div class="testi-card fade-up">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">The bridal set I bought was breathtaking. Every piece was crafted with such care — it made my wedding day truly unforgettable.</p>
+      <div class="testi-author">— Rina Shah, Bhavnagar</div>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay: 0.1s;">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">The most trustworthy jewellers in Bhavnagar, without question. Purity and transparency always. I've been coming here for 20 years.</p>
+      <div class="testi-author">— Arvind Patel, Bhavnagar</div>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay: 0.2s;">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Beautiful collection with genuine, fair pricing. The staff helped me pick the perfect gift for my mother's 60th birthday.</p>
+      <div class="testi-author">— Megha Joshi, Ahmedabad</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="section-label">Get in Touch</span>
+  <h2 class="section-title">Visit Our <em>Atelier</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info fade-up">
+      <div class="contact-line">
+        <div class="contact-line-icon">
+          <svg viewBox="0 0 16 16"><path d="M8 1.5A5.5 5.5 0 0 0 2.5 7c0 3.5 5.5 9 5.5 9s5.5-5.5 5.5-9A5.5 5.5 0 0 0 8 1.5z"/><circle cx="8" cy="7" r="1.5"/></svg>
+        </div>
+        <div>
+          <div class="contact-line-label">Address</div>
+          <div class="contact-line-val">Shop No. 7–8, Shivaji Circle<br/>Bhavnagar, Gujarat — 364002</div>
+        </div>
+      </div>
+      <div class="contact-line">
+        <div class="contact-line-icon">
+          <svg viewBox="0 0 16 16"><path d="M2 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4z"/><path d="M2 4l6 5 6-5"/></svg>
+        </div>
+        <div>
+          <div class="contact-line-label">Email</div>
+          <div class="contact-line-val">onlybnj@yahoo.com</div>
+        </div>
+      </div>
+      <div class="contact-line">
+        <div class="contact-line-icon">
+          <svg viewBox="0 0 16 16"><path d="M3 3a1 1 0 0 1 1-1h1.5a1 1 0 0 1 1 1v1.5a1 1 0 0 1-.6.92L5 5.8A9 9 0 0 0 10.2 11l.38-.9a1 1 0 0 1 .92-.6H13a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1c-5.523 0-10-4.477-10-10z"/></svg>
+        </div>
+        <div>
+          <div class="contact-line-label">Phone</div>
+          <div class="contact-line-val">+91 98242 52890</div>
+        </div>
+      </div>
+      <div class="contact-line" style="border-bottom: none;">
+        <div class="contact-line-icon">
+          <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
+        </div>
+        <div>
+          <div class="contact-line-label">Business Hours</div>
+          <div class="contact-line-val">Mon – Sat: 10 AM – 8 PM<br/>Sunday: Closed</div>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up" style="transition-delay: 0.15s;">
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="tel" class="form-input" placeholder="+91 00000 00000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Purpose of Visit</label>
+          <input type="text" class="form-input" placeholder="Bridal consultation, custom piece, etc." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell us about what you're looking for…"></textarea>
+        </div>
+        <button class="btn-gold" style="width: 100%; padding: 1rem; font-size: 0.82rem;">Send Enquiry</button>
+        <p style="font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 0.5rem;">We'll reach out within 24 hours</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Bhaktilal Nanalal Jewellers</div>
+  <div class="footer-copy">© 2025 · All Rights Reserved</div>
+  <div class="footer-bis">
+    <div class="bis-dot"></div>
+    BIS Hallmarked · Bhavnagar
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
